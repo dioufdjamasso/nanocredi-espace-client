@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nanocredi Afrique</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f5f5f5;
+margin:0;
+padding:0;
+}
+
+.header{
+background:#5a4df5;
+color:white;
+padding:25px;
+text-align:center;
+border-radius:0 0 30px 30px;
+}
+
+.logo{
+width:70px;
+height:70px;
+border-radius:50%;
+background:white;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+color:#5a4df5;
+}
+
+.solde{
+font-size:40px;
+font-weight:bold;
+margin-top:15px;
+}
+
+.nom{
+font-size:22px;
+margin-top:10px;
+}
+
+.menu{
+display:flex;
+justify-content:space-around;
+margin:20px;
+}
+
+.btn{
+background:white;
+padding:15px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+width:90px;
+text-align:center;
+cursor:pointer;
+}
+
+.formulaire{
+display:none;
+background:white;
+padding:20px;
+margin:20px;
+border-radius:15px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:10px;
+border:1px solid #ddd;
+border-radius:10px;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#5a4df5;
+color:white;
+border:none;
+border-radius:10px;
+}
+
+.historique{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:15px;
+}
+
+.operation{
+padding:10px 0;
+border-bottom:1px solid #eee;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo">
+NC
+</div>
+
+<h3>Nanocredi Afrique</h3>
+
+<div class="solde">
+355 620 FCFA
+</div>
+
+<div class="nom">
+LACINA KONE
+</div>
+
+</div>
+
+<div class="menu">
+
+<div class="btn" onclick="ouvrirRetrait()">
+💸<br>Transfert
+</div>
+
+<div class="btn">
+🏦<br>Banque
+</div>
+
+<div class="btn">
+🎁<br>Cadeaux
+</div>
+
+</div>
+
+<div class="formulaire" id="retrait">
+
+<h3>Retrait</h3>
+
+<select>
+<option>MTN Mobile Money</option>
+<option>Orange Money</option>
+<option>Moov Money</option>
+<option>Wave</option>
+</select>
+
+<input type="text" placeholder="Numéro">
+
+<input type="text" placeholder="Nom">
+
+<input type="number" placeholder="Montant">
+
+<button>Valider le retrait</button>
+
+</div>
+
+<div class="historique">
+
+<h3>Historique</h3>
+
+<div class="operation">478.000 FCFA - Paiement effectué vers Ibrahim E.</div>
+
+<div class="operation">588.000 FCFA - Paiement effectué vers Alassane.</div>
+
+<div class="operation">1.000.000 FCFA - Paiement effectué vers Aboudou Diouf.</div>
+
+<div class="operation">750.000 FCFA - Paiement effectué.</div>
+
+<div class="operation">920.000 FCFA - Paiement effectué.</div>
+
+<div class="operation">1.250.000 FCFA - Paiement effectué.</div>
+
+<div class="operation">1.500.000 FCFA - Paiement effectué.</div>
+
+</div>
+
+<script>
+function ouvrirRetrait(){
+document.getElementById('retrait').style.display='block';
+}
+</script>
+
+</body>
+</html>
