@@ -3,186 +3,433 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nanocredi Afrique</title>
+
+<title>Retrait - Démonstration</title>
 
 <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
 body{
-font-family:Arial,sans-serif;
-background:#f5f5f5;
-margin:0;
-padding:0;
+    background:#061a33;
+    color:white;
+    max-width:390px;
+    margin:0 auto;
+    padding:20px;
 }
 
-.header{
-background:#5a4df5;
-color:white;
-padding:25px;
-text-align:center;
-border-radius:0 0 30px 30px;
+/* =========================
+   MONTANT EN HAUT
+========================= */
+
+.amount-box{
+    background:#102852;
+    border-radius:25px;
+    padding:24px 15px;
+    text-align:center;
+    margin-bottom:18px;
 }
 
-.logo{
-width:70px;
-height:70px;
-border-radius:50%;
-background:white;
-margin:auto;
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:bold;
-color:#5a4df5;
+.demo{
+    color:#20df8a;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:8px;
 }
 
-.solde{
-font-size:40px;
-font-weight:bold;
-margin-top:15px;
+.amount-label{
+    color:#b9c4d5;
+    font-size:17px;
+    margin-bottom:6px;
 }
 
-.nom{
-font-size:22px;
-margin-top:10px;
+.amount{
+    font-size:31px;
+    font-weight:bold;
 }
 
-.menu{
-display:flex;
-justify-content:space-around;
-margin:20px;
+
+/* =========================
+   VUES / RETRAIT
+========================= */
+
+.stats{
+    display:flex;
+    gap:15px;
+    margin-bottom:28px;
 }
 
-.btn{
-background:white;
-padding:15px;
-border-radius:15px;
-box-shadow:0 2px 10px rgba(0,0,0,.1);
-width:90px;
-text-align:center;
-cursor:pointer;
+.stat{
+    flex:1;
+    background:#102852;
+    border-radius:25px;
+    padding:28px 8px;
+    text-align:center;
 }
 
-.formulaire{
-display:none;
-background:white;
-padding:20px;
-margin:20px;
-border-radius:15px;
+.stat-title{
+    color:#bfc8d7;
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:12px;
 }
 
-input,select{
-width:100%;
-padding:12px;
-margin-top:10px;
-margin-bottom:10px;
-border:1px solid #ddd;
-border-radius:10px;
+.stat-value{
+    font-size:21px;
+    font-weight:bold;
 }
 
-button{
-width:100%;
-padding:15px;
-background:#5a4df5;
-color:white;
-border:none;
-border-radius:10px;
+
+/* =========================
+   BOUTON RETIRER
+========================= */
+
+.withdraw{
+    width:100%;
+    height:100px;
+    border:none;
+    border-radius:32px;
+    background:#20df8a;
+    color:#061a33;
+    font-size:25px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-bottom:30px;
 }
 
-.historique{
-background:white;
-margin:20px;
-padding:20px;
-border-radius:15px;
+.withdraw:disabled{
+    cursor:not-allowed;
 }
 
-.operation{
-padding:10px 0;
-border-bottom:1px solid #eee;
+
+/* =========================
+   CHARGEMENT
+========================= */
+
+.loading{
+    display:none;
+    text-align:center;
+    margin:25px 0;
+    font-size:18px;
 }
+
+.spinner{
+    width:55px;
+    height:55px;
+    margin:0 auto 15px;
+    border:6px solid #d5d5d5;
+    border-top:6px solid #20df8a;
+    border-radius:50%;
+    animation:rotation 1s linear infinite;
+}
+
+@keyframes rotation{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+
+/* =========================
+   MESSAGE D'ERREUR
+========================= */
+
+.error-message{
+    display:none;
+    text-align:center;
+    color:#ff3030;
+    font-size:18px;
+    font-weight:bold;
+    line-height:1.6;
+    margin-top:25px;
+}
+
+.error-message span{
+    font-size:15px;
+    font-weight:normal;
+}
+
+
+/* =========================
+   MODE DE RETRAIT
+========================= */
+
+.title{
+    font-size:19px;
+    margin-bottom:18px;
+}
+
+.networks{
+    display:flex;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.network{
+    flex:1;
+    border:none;
+    border-radius:20px;
+    background:#102852;
+    color:#fff;
+    padding:18px 4px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+
+/* =========================
+   FORMULAIRE
+========================= */
+
+.form-box{
+    background:#102852;
+    border-radius:25px;
+    padding:28px 30px;
+}
+
+.form-title{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    height:58px;
+    border:none;
+    outline:none;
+    border-radius:18px;
+    background:#1a3563;
+    color:#fff;
+    padding:0 20px;
+    font-size:17px;
+    margin-bottom:25px;
+}
+
+input::placeholder{
+    color:#b8c2d2;
+}
+
+.reseau-title{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.reseau{
+    font-size:17px;
+    font-weight:bold;
+}
+
+
+/* =========================
+   MESSAGE DEMO
+========================= */
+
+.demo-message{
+    text-align:center;
+    color:#ffcc00;
+    font-size:13px;
+    margin-top:24px;
+    line-height:1.5;
+}
+
 </style>
 </head>
 
+
 <body>
 
-<div class="header">
 
-<div class="logo">
-NC
-</div>
+<!-- MONTANT -->
 
-<h3>Nanocredi Afrique</h3>
+<div class="amount-box">
 
-<div class="solde">
-355 620 FCFA
-</div>
+    <div class="demo">
+        DÉMONSTRATION
+    </div>
 
-<div class="nom">
-LACINA KONE
-</div>
+    <div class="amount-label">
+        Montant disponible
+    </div>
 
-</div>
-
-<div class="menu">
-
-<div class="btn" onclick="ouvrirRetrait()">
-💸<br>Transfert
-</div>
-
-<div class="btn">
-🏦<br>Banque
-</div>
-
-<div class="btn">
-🎁<br>Cadeaux
-</div>
+    <div class="amount">
+        0 FCFA
+    </div>
 
 </div>
 
-<div class="formulaire" id="retrait">
 
-<h3>Retrait</h3>
+<!-- VUES / RETRAIT -->
 
-<select>
-<option>MTN Mobile Money</option>
-<option>Orange Money</option>
-<option>Moov Money</option>
-<option>Wave</option>
-</select>
+<div class="stats">
 
-<input type="text" placeholder="Numéro">
+    <div class="stat">
 
-<input type="text" placeholder="Nom">
+        <div class="stat-title">
+            Vues comptées
+        </div>
 
-<input type="number" placeholder="Montant">
+        <div class="stat-value">
+            162 vues
+        </div>
 
-<button>Valider le retrait</button>
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-title">
+            Retrait
+        </div>
+
+        <div class="stat-value">
+            Disponible
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- BOUTON RETIRER -->
+
+<button class="withdraw" id="withdrawBtn">
+    💸 RETIRER
+</button>
+
+
+<!-- CHARGEMENT -->
+
+<div id="loading" class="loading">
+
+    <div class="spinner"></div>
+
+    <div>
+        Veuillez patienter...
+    </div>
 
 </div>
 
-<div class="historique">
 
-<h3>Historique</h3>
+<!-- MESSAGE D'ERREUR -->
 
-<div class="operation">478.000 FCFA - Paiement effectué vers Ibrahim E.</div>
+<div id="errorMessage" class="error-message">
 
-<div class="operation">588.000 FCFA - Paiement effectué vers Alassane.</div>
+    Retrait impossible<br>
 
-<div class="operation">1.000.000 FCFA - Paiement effectué vers Aboudou Diouf.</div>
-
-<div class="operation">750.000 FCFA - Paiement effectué.</div>
-
-<div class="operation">920.000 FCFA - Paiement effectué.</div>
-
-<div class="operation">1.250.000 FCFA - Paiement effectué.</div>
-
-<div class="operation">1.500.000 FCFA - Paiement effectué.</div>
+    <span>
+        Veuillez contacter votre responsable.
+    </span>
 
 </div>
+
+
+<!-- MODE DE RETRAIT -->
+
+<div class="title">
+    Choisir votre mode de retrait
+</div>
+
+
+<div class="networks">
+
+    <button class="network">
+        Wave
+    </button>
+
+    <button class="network">
+        MTN
+    </button>
+
+    <button class="network">
+        Moov
+    </button>
+
+    <button class="network">
+        Orange
+    </button>
+
+</div>
+
+
+<!-- FORMULAIRE -->
+
+<div class="form-box">
+
+    <div class="form-title">
+        Veuillez saisir numéro de retrait
+    </div>
+
+
+    <input
+        type="tel"
+        placeholder="Numéro de retrait"
+    >
+
+
+    <div class="reseau-title">
+        Réseau :
+    </div>
+
+
+    <div class="reseau">
+        MTN
+    </div>
+
+</div>
+
+
+<div class="demo-message">
+
+    Interface de démonstration — aucun retrait réel.
+
+</div>
+
+
+<!-- JAVASCRIPT -->
 
 <script>
-function ouvrirRetrait(){
-document.getElementById('retrait').style.display='block';
-}
+
+const withdrawBtn = document.getElementById("withdrawBtn");
+
+const loading = document.getElementById("loading");
+
+const errorMessage = document.getElementById("errorMessage");
+
+
+withdrawBtn.addEventListener("click", function(){
+
+    withdrawBtn.disabled = true;
+
+    withdrawBtn.style.opacity = "0.6";
+
+    loading.style.display = "block";
+
+    errorMessage.style.display = "none";
+
+
+    setTimeout(function(){
+
+        loading.style.display = "none";
+
+        errorMessage.style.display = "block";
+
+        withdrawBtn.disabled = false;
+
+        withdrawBtn.style.opacity = "1";
+
+    }, 4000);
+
+});
+
 </script>
+
 
 </body>
 </html>
